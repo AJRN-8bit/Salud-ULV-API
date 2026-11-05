@@ -1,4 +1,4 @@
 
-import runAPI from "./features/server/fastifiy.ts";
+import runAPI from "./features/server/fastify/server.ts";
 
 runAPI();

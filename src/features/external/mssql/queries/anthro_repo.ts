@@ -23,7 +23,7 @@ export default class AnthroRepo implements IAnthroRepo {
             .input('whr', sql.Decimal(5, 2), data.whr)
             .input('registeredAt', sql.DateTime, data.registeredAt)
 
-            .query('INSERT INTO SaludULV.Anthropometrics (AnthropometricID, UserUUID, Height, Weight_, SMM, FatMass, BodyFatPercentage, BMI, WHR, RegisteredAt) VALUES (@anthroID, @userUUID, @height, @weight, @smm, @fatMass, @bodyFatPercentage, @bmi, @whr, @registeredAt)');
+            .query('INSERT INTO SaludULV.Anthropometrics (AnthropometricID, UserUUID, Height, Weight, SMM, FatMass, BodyFatPercentage, BMI, WHR, RegisteredAt) VALUES (@anthroID, @userUUID, @height, @weight, @smm, @fatMass, @bodyFatPercentage, @bmi, @whr, @registeredAt)');
     
             // console.log("Data saved");
             
@@ -41,7 +41,7 @@ export default class AnthroRepo implements IAnthroRepo {
             await database.connect();
 
             const results = await database.query(
-            'SELECT u.UserCode, a.Height, a.Weight_, a.SMM, a.FatMass, a.BodyFatPercentage, a.BMI, a.WHR, a.RegisteredAt FROM SaludULV.Anthropometrics a INNER JOIN SaludULV.Users u ON u.UserUUID = a.UserUUID'
+            'SELECT u.UserCode, a.Height, a.Weight, a.SMM, a.FatMass, a.BodyFatPercentage, a.BMI, a.WHR, a.RegisteredAt FROM SaludULV.Anthropometrics a INNER JOIN SaludULV.Users u ON u.UserUUID = a.UserUUID'
             )
 
             const rows = results.recordset || results; 
@@ -73,7 +73,7 @@ export default class AnthroRepo implements IAnthroRepo {
             const results = await database.request()
             .input('userCode', sql.NVarChar, userID)
             .query(
-                `SELECT u.UserCode, a.Height, a.Weight_, a.SMM, a.FatMass, a.BodyFatPercentage, a.BMI, a.WHR, a.RegisteredAt 
+                `SELECT u.UserCode, a.Height, a.Weight, a.SMM, a.FatMass, a.BodyFatPercentage, a.BMI, a.WHR, a.RegisteredAt 
                 FROM SaludULV.Anthropometrics a 
                 INNER JOIN SaludULV.Users u ON u.UserUUID = a.UserUUID 
                 WHERE u.UserCode = @userCode`

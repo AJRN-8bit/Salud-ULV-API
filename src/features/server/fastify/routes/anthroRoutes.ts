@@ -1,9 +1,10 @@
 import type { FastifyInstance } from "fastify";
-import { SaveAnthroUseCase } from "../../../core/application/usecases/anthropometric/saveAntrho_usecase.ts";
-import AnthroRepo from "../../external/mssql/queries/anthro_repo.ts";
-import { GetAllAnthroController, GetByUserCodeAnthroController, SaveAnthroController } from "../controllers/anthropController.ts";
-import { GetAllAnthroUseCase } from "../../../core/application/usecases/anthropometric/getAllAnthro_usecase.ts";
-import { GetByUserIDUseCase } from "../../../core/application/usecases/anthropometric/getByUserCode_usercase.ts";
+import { SaveAnthroUseCase } from "../../../../core/application/usecases/anthropometric/saveAntrho_usecase.ts";
+import AnthroRepo from "../../../external/mssql/queries/anthro_repo.ts";
+import { GetAllAnthroController, GetByUserCodeAnthroController, SaveAnthroController } from "../../fastify/controllers/anthropController.ts";
+import { GetAllAnthroUseCase } from "../../../../core/application/usecases/anthropometric/getAllAnthro_usecase.ts";
+import { GetByUserIDUseCase } from "../../../../core/application/usecases/anthropometric/getByUserCode_usercase.ts";
+
 
 
 const repository = new AnthroRepo;

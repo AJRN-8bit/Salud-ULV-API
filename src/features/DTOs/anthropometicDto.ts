@@ -45,7 +45,7 @@ export class AnthropometricDto {
         return new AnthropometricDto({
             userID: row['UserCode'],
             height: Number(row['Height']),
-            weight: Number(row['Weight_']),
+            weight: Number(row['Weight']),
             smm: Number(row['SMM']),
             fatMass: Number(row['FatMass']),
             bodyFatPercentage: Number(row['BodyFatPercentage']),

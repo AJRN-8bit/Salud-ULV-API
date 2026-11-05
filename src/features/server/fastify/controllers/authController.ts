@@ -1,6 +1,6 @@
 import type { FastifyRequest, FastifyReply } from 'fastify';
-import type { IAuthUseCase } from '../../../core/application/repositories/use-cases/auth_usecases.ts';
-import { UserDTO } from '../../DTOs/userDTO.ts';
+import type { IAuthUseCase } from '../../../../core/application/repositories/use-cases/auth_usecases.ts';
+import { UserDTO } from '../../../DTOs/userDTO.ts';
 
 
 

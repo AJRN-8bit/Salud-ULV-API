@@ -1,11 +1,11 @@
 
 import type { FastifyInstance } from "fastify";
-import { changePasswordController, deleteAccountController, loginUserController, registerUserController, userExistsController } from "../controllers/authController.ts";
+import { changePasswordController, deleteAccountController, loginUserController, registerUserController, userExistsController } from "../../fastify/controllers/authController.ts";
 
-import { BcryptService } from "../../external/services/hashService.ts";
-import { JwtService } from "../../external/services/tokenService.ts";
-import AuthRepository from "../../external/mssql/queries/userAuth_repo.ts";
-import AuthUseCase from "../../../core/application/usecases/auth/auth_use-case.ts";
+import { BcryptService } from "../../../external/services/hashService.ts";
+import { JwtService } from "../../../external/services/tokenService.ts";
+import AuthRepository from "../../../external/mssql/queries/userAuth_repo.ts";
+import AuthUseCase from "../../../../core/application/usecases/auth/auth_use-case.ts";
 
 // Dependencies
 const repository = new AuthRepository;

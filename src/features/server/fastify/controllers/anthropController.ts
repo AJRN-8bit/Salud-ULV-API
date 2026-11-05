@@ -5,8 +5,8 @@
 // import AnthropometricSQLRepository from "../../../out/repositories/mssql/queries/userAnthropRepository.ts";
 
 import type { FastifyRequest, FastifyReply } from 'fastify';
-import type { IGetAllDataUseCase, IGetByUserIDUseCase, ISaveAnthroUseCase } from "../../../core/application/repositories/use-cases/anthro_usecases.ts";
-import { AnthropometricDto } from '../../DTOs/anthropometicDto.ts';
+import type { IGetAllDataUseCase, IGetByUserIDUseCase, ISaveAnthroUseCase } from "../../../../core/application/repositories/use-cases/anthro_usecases.ts";
+import { AnthropometricDto } from '../../../DTOs/anthropometicDto.ts';
 import { request } from 'node:http';
 
 // const repository = AnthropometricSQLRepository;

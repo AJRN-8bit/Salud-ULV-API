@@ -1,6 +1,6 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
-import type { IAddMemberUseCase, IGetGroupsList, IGetGroupWithMembersUseCase } from "../../../core/application/repositories/use-cases/group_usecases.ts";
-import { GroupDTO } from "../../DTOs/groupDTO.ts";
+import type { IAddMemberUseCase, IGetGroupsList, IGetGroupWithMembersUseCase } from "../../../../core/application/repositories/use-cases/group_usecases.ts";
+import { GroupDTO } from "../../../DTOs/groupDTO.ts";
 
 
 
