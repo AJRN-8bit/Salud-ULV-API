@@ -14,7 +14,7 @@ export const addMemberToGroupController = (useCase: IAddMemberUseCase) => {
       console.log(`In http: ${groupID}`);
       console.log(`In http: ${userUUID}`);
     
-      await useCase.execute(groupID, userUUID);
+      await useCase.execute(groupID, userUUID, 1);
 
      return reply.status(201).send({
         message: "Member added succesfully to group",

@@ -1,1 +1,1 @@
-{"version":3,"file":"authRoutes.d.ts","sourceRoot":"","sources":["../../../../src/features/server/routes/authRoutes.ts"],"names":[],"mappings":"AACA,OAAO,KAAK,EAAE,eAAe,EAAE,MAAM,SAAS,CAAC;AAuB/C,wBAAsB,UAAU,CAAC,OAAO,EAAE,eAAe,iBAMxD"}
+{"version":3,"file":"authRoutes.d.ts","sourceRoot":"","sources":["../../../../src/features/server/routes/authRoutes.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,eAAe,EAAE,MAAM,SAAS,CAAC;AAoC/C,wBAAsB,UAAU,CAAC,OAAO,EAAE,eAAe,iBAoFxD"}

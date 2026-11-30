@@ -1,1 +1,1 @@
-{"version":3,"file":"anthroRoutes.d.ts","sourceRoot":"","sources":["../../../../src/features/server/routes/anthroRoutes.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,eAAe,EAAE,MAAM,SAAS,CAAC;AAkB/C,wBAAsB,YAAY,CAAC,OAAO,EAAE,eAAe,iBAI1D"}
+{"version":3,"file":"anthroRoutes.d.ts","sourceRoot":"","sources":["../../../../src/features/server/routes/anthroRoutes.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,eAAe,EAAE,MAAM,SAAS,CAAC;AAuB/C,wBAAsB,YAAY,CAAC,OAAO,EAAE,eAAe,iBAuC1D"}

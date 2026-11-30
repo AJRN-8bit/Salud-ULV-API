@@ -1,0 +1,71 @@
+
+# GET http://localhost:3030/status
+
+
+# POST http://localhost:3030/auth/login
+# Content-Type: application/json
+# Accept: application/json
+
+# {
+#   "input": "azai.rodriguez@ulv.edu.mx",
+#   "password": "saludULV_2026"
+# }
+
+
+
+# GET http://localhost:3030/anthropometric/get/all
+# Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7InVzZXJVVUlEIjoiRDUyMkREMTYtMDk3RC00OUY5LUI5ODItNkMxOEQzQTRENDAwIiwidXNlckNvZGUiOiIwOTAwMTkiLCJmaXJzdG5hbWUiOiJBemFpIiwic3VybmFtZSI6IlJvZHJpZ3VleiIsImxhc3RuYW1lIjoiTmF2YXJybyIsImVtYWlsIjoiYXphaS5yb2RyaWd1ZXpAdWx2LmVkdS5teCIsImNyZWF0ZWRBdCI6IjIwMjYtMDktMTFUMDU6MTE6NDkuNzE3WiJ9LCJyb2xlcyI6WyJBZG1pbiIsIk1lbWJlciJdLCJncm91cElEIjpudWxsLCJ0eXBlSUQiOjIsImlhdCI6MTc5MzkzNTYzNCwiZXhwIjoxNzk0NTQwNDM0fQ.EpDkDgZaPDcUai6k5P4W_6g6mPWKnGdp73x-r6KLems
+
+# POST http://localhost:3030/anthropometric/save
+# {
+#     "AnthropometricID": "B2C3D4E5-0003-4F60-9B0C-AAAAAAAAAAA6",
+#     "UserUUID": "A7F3C9E2-5B41-4D8A-9F27-C6E1B4D83A50",
+#     "Height": 180.30,
+#     "Weight": 92.00,
+#     "SMM": 38.70,
+#     "FatMass": 24.50,
+#     "BodyFatPercentage": 25.80,
+#     "BMI": 28.30,
+#     "WHR": 0.93,
+#     "RegisteredAt": "2026-06-03T11:30:00"
+#   }
+
+
+# UC-402 · Una actividad por petición. El usuario sale del token.
+# registeredAt lleva la hora local con su desfase; duración en ms, distancia en metros, velocidad en m/s.
+# POST http://localhost:3030/exercise/walk
+# Content-Type: application/json
+# Authorization: Bearer <TOKEN>
+#
+# {
+#   "activityID": "7d4f6a10-1111-4222-8333-944455556666",
+#   "registeredAt": "2026-11-26T07:30:00.000-06:00",
+#   "durationMs": 1800000, "caloriesBurned": 120, "distance": 2400, "avgPace": 12.5,
+#   "elevationGain": 10, "avgCadence": 105, "heartRate": null,
+#   "steps": 3100, "avgSteps": 3100, "recordingMode": "manual"
+# }
+#
+# DELETE http://localhost:3030/exercise/walk/7d4f6a10-1111-4222-8333-944455556666
+# Authorization: Bearer <TOKEN>
+
+###
+# UC-401/402 · Mis dos grupos. Además de week, month, types, series y members,
+# cada grupo trae "effort": tiempo y calorías sumados, del grupo y de quien
+# consulta (los de cada compañero no se envían):
+#   "effort": { "walk": {
+#     "week":  { "group": { "durationMs": 0, "calories": 0 }, "mine": { "durationMs": 0, "calories": 0 } },
+#     "month": { "group": { ... }, "mine": { ... } } } }
+GET http://localhost:3030/groups/me
+Authorization: Bearer <token>
+
+###
+# UC-502 · Datos personales propios.
+GET http://localhost:3030/user/personal-info
+Authorization: Bearer <token>
+
+###
+PUT http://localhost:3030/user/personal-info
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{ "gender": "female", "dateOfBirth": "2000-05-17" }

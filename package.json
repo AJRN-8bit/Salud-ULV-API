@@ -6,8 +6,9 @@
   "scripts": {
     "build": "tsc",
     "build:production": "node scripts/build-production.js",
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon --delay 1s --exec ts-node src/SaludULV.ts",
+    "test": "node --import tsx --test \"tests/*.test.ts\"",
+    "test:e2e": "node --import tsx --test \"tests/e2e/*.test.ts\"",
+    "dev": "nodemon --delay 1s --exec tsx watch src/SaludULV.ts",
     "start": "node dist/SaludULV.js"
   },
   "keywords": [],
@@ -36,6 +37,7 @@
     "prettier": "^3.8.1",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   }
 }

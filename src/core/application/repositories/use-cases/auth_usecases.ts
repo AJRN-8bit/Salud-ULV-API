@@ -6,6 +6,8 @@ export interface IAuthUseCase{
 
     registerMember(user: User, password: string, typeID: number): Promise<void>;
     login(input: string, password: string): Promise<string | null>;
+    // Renovación de sesión: emite un token nuevo con los datos actuales del usuario.
+    refreshSession(userUUID: string): Promise<string>;
 
     registerMemberInfo(email: string, info: MemberInfo): Promise<void>;
 

@@ -11,7 +11,7 @@ export default class AuthRepository implements IAuthRepo {
     getUserRoles(userUUID: string): Promise<string[] | null>;
     registerMemberInfo(info: MemberInfo): Promise<void>;
     setMemberTypeID(userUUID: string, type: number): Promise<void>;
-    getMemberType(userUUID: string): Promise<string | null>;
+    getMemberType(userUUID: string): Promise<number | null>;
     getMemberGroupID(userUUID: string): Promise<number | null>;
     findByEmail(email: string): Promise<boolean | null>;
     findByCode(code: string): Promise<boolean | null>;

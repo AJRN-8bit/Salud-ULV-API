@@ -1,0 +1,11 @@
+import dotenv from "dotenv";
+
+dotenv.config();
+
+export function requireEnvironment(name: string): string {
+  const value = process.env[name]?.trim();
+  if (!value) {
+    throw new Error(`Missing required environment variable: ${name}`);
+  }
+  return value;
+}
