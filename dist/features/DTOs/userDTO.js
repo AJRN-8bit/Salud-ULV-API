@@ -1,5 +1,8 @@
-import { User } from "../../core/models/user.js";
-export class UserDTO {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.UserDTO = void 0;
+const user_ts_1 = require("../../core/models/user.js");
+class UserDTO {
     userUUID;
     userCode;
     firstname;
@@ -63,7 +66,7 @@ export class UserDTO {
     }
     // ─── DTO → Domain (UserModel) ───────────────────
     toDomain() {
-        return new User(this.userUUID, this.userCode, this.firstname, this.surname, this.lastname, this.email, 
+        return new user_ts_1.User(this.userUUID, this.userCode, this.firstname, this.surname, this.lastname, this.email, 
         // this.roles,
         this.createdAt);
     }
@@ -81,4 +84,5 @@ export class UserDTO {
         };
     }
 }
+exports.UserDTO = UserDTO;
 //# sourceMappingURL=userDTO.js.map

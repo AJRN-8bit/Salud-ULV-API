@@ -1,4 +1,7 @@
-export class GetAllAnthroUseCase {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.GetAllAnthroUseCase = void 0;
+class GetAllAnthroUseCase {
     repository;
     constructor(repository) {
         this.repository = repository;
@@ -12,4 +15,5 @@ export class GetAllAnthroUseCase {
         return data;
     }
 }
+exports.GetAllAnthroUseCase = GetAllAnthroUseCase;
 //# sourceMappingURL=getAllAnthro_usecase.js.map

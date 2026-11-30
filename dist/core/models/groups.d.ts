@@ -1,5 +1,14 @@
+import type { ActivityType } from "./activities.ts";
+import type { IGroupImageRef } from "./groupImage.ts";
 import type { IUser } from "./user.ts";
-export interface IGroup {
+export type { ActivityType };
+export interface IGroupPosition {
+    readonly parentGroupID?: number | null | undefined;
+    readonly typeID?: number | undefined;
+    readonly levelName?: string | undefined;
+    readonly isJoinable?: boolean | undefined;
+}
+export interface IGroup extends IGroupPosition {
     readonly groupID?: number | undefined;
     readonly name?: string;
     readonly description?: string;
@@ -10,6 +19,77 @@ export declare class Group implements IGroup {
     readonly name?: string;
     readonly description?: string;
     readonly members?: IUser[];
-    constructor(name: string, description: string, members?: IUser[], groupID?: number);
+    readonly parentGroupID?: number | null | undefined;
+    readonly typeID?: number | undefined;
+    readonly levelName?: string | undefined;
+    readonly isJoinable?: boolean | undefined;
+    constructor(name: string, description: string, members?: IUser[], groupID?: number, position?: IGroupPosition);
+}
+export interface IActivityGroup {
+    readonly activityGroupID: number;
+    readonly name: string;
+    readonly description: string;
+    readonly activityType: ActivityType;
+}
+export interface IFigures {
+    /** null: la actividad no cuenta pasos (running, ciclismo). */
+    readonly steps: number | null;
+    /** Metros. */
+    readonly distance: number;
+}
+/** null: sin registros en ese periodo. UC-402: se agregó el año en curso. */
+export type IMemberTotals = Partial<Record<ActivityType, {
+    week: IFigures | null;
+    month: IFigures | null;
+    year: IFigures | null;
+}>>;
+export interface IEffort {
+    readonly durationMs: number;
+    readonly calories: number;
+}
+export type IMemberEffort = Partial<Record<ActivityType, {
+    week: IEffort;
+    month: IEffort;
+    year: IEffort;
+}>>;
+export interface IGroupMember extends IUser {
+    readonly totals: IMemberTotals;
+    readonly effort?: IMemberEffort;
+}
+export interface IPeriod {
+    /** AAAA-MM-DD */
+    readonly start: string;
+    readonly end: string;
+}
+export interface IProgressDay extends IFigures {
+    readonly date: string;
+}
+export interface IRoster {
+    readonly week: IPeriod;
+    readonly month: IPeriod;
+    readonly year: IPeriod;
+    readonly types: readonly ActivityType[];
+    readonly members: IGroupMember[];
+    /** Total por día de la semana y el mes. */
+    readonly series: Partial<Record<ActivityType, IProgressDay[]>>;
+    /** Total por mes del año; `date` es el día 1 de cada mes. */
+    readonly monthlySeries: Partial<Record<ActivityType, IProgressDay[]>>;
+}
+export interface IGroupDetail {
+    readonly group: IGroup;
+    /** UC-403: la imagen que le toca; solo en "mis grupos". */
+    readonly image?: IGroupImageRef | null;
+    /** Nombres de los grupos superiores, de la raíz hacia abajo. */
+    readonly path: string[];
+    readonly roster: IRoster;
+}
+export interface IActivityGroupDetail {
+    readonly group: IActivityGroup;
+    readonly image?: IGroupImageRef | null;
+    readonly roster: IRoster;
+}
+export interface IMyGroups {
+    readonly group: IGroupDetail | null;
+    readonly activityGroup: IActivityGroupDetail | null;
 }
 //# sourceMappingURL=groups.d.ts.map

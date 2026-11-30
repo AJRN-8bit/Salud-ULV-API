@@ -1,6 +1,7 @@
+"use strict";
 // import type IAdminRepository from "../../repositories/adminRepository.ts";
 // import { type IUserActivity } from "../../../user/userActivity.ts";
-export {};
+Object.defineProperty(exports, "__esModule", { value: true });
 // export default class GetAllUsersActivities{ 
 //     private repository: IAdminRepository;
 //     constructor(repository: IAdminRepository){

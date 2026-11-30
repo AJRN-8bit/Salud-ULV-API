@@ -1,6 +1,7 @@
+"use strict";
 // import { UserActivity } from "../../../user/userActivity.ts";
 // import type IUserRepository from "../../repositories/userRepository.ts";
-export {};
+Object.defineProperty(exports, "__esModule", { value: true });
 // export default class DeleteUserActivity{ 
 //     private repository: IUserRepository;
 //     private userID: number;

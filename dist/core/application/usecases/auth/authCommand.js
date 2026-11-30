@@ -1,4 +1,6 @@
-export default class AuthCommand {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+class AuthCommand {
     userID;
     email;
     password;
@@ -8,4 +10,5 @@ export default class AuthCommand {
         this.password = password;
     }
 }
+exports.default = AuthCommand;
 //# sourceMappingURL=authCommand.js.map

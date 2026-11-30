@@ -1,16 +1,14 @@
-// import type { IGroup } from "../../../models/groups.ts";
-// import type { IGroupRepo } from "../../repositories/repos/groups_repo.ts";
-// import type { IGetGroupsList } from "../../repositories/use-cases/group_usecases.ts";
-export {};
-// export class GetGroupsListUseCase implements IGetGroupsList {
-//     private repository: IGroupRepo;
-//     constructor(repository: IGroupRepo){
-//         this.repository = repository
-//     }
-//     async execute(typeID: number): Promise<IGroup[] | null> {
-//         const groups = await this.repository.getGroupsList(typeID);
-//         if(groups == null) return null;
-//         return groups;
-//     }
-// }
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.GetGroupsListUseCase = void 0;
+class GetGroupsListUseCase {
+    repository;
+    constructor(repository) {
+        this.repository = repository;
+    }
+    async execute(typeID) {
+        return this.repository.getGroupsList(typeID);
+    }
+}
+exports.GetGroupsListUseCase = GetGroupsListUseCase;
 //# sourceMappingURL=getGroupList_use-case.js.map

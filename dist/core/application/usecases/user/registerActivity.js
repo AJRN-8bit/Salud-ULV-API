@@ -1,6 +1,7 @@
+"use strict";
 // import type { IUserActivity } from "../../../domain/user/userActivity.ts";
 // import type IUserRepository from "../../../application/ports/userRepository.ts";
-export {};
+Object.defineProperty(exports, "__esModule", { value: true });
 // export default class RegisterUserActivity{ 
 //     private repository: IUserRepository;
 //     private userActivity: IUserActivity;

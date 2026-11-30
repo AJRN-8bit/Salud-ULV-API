@@ -1,6 +1,7 @@
+"use strict";
 // import type IAdminRepository from "../../../application/ports/adminRepository.ts";
 // import { type IUserAnthropometric } from "../../../userAnthropometric/models/userAntroph.ts";
-export {};
+Object.defineProperty(exports, "__esModule", { value: true });
 // export default class GetAllUsersAnthropometricData{ 
 //     private repository: IAdminRepository;
 //     constructor(repository: IAdminRepository){

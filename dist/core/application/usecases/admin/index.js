@@ -1,3 +1,4 @@
+"use strict";
 // import GetAllUsers from "./getAllUsers.ts";
 // import FindUserByEmail from "./findUserByEmail.ts"; 
 // import FindUserByID from "./findUserByID.ts";
@@ -8,7 +9,7 @@
 // import GetAllGroups from "./getAllGroups.ts";
 // import GetAllGroupsActivities from "./getAllGroupsActivities.ts";
 // import GetGroupActivities from "./getGroupActivities.ts";
-export {};
+Object.defineProperty(exports, "__esModule", { value: true });
 // export {
 //     GetAllUsers,
 //     FindUserByEmail,

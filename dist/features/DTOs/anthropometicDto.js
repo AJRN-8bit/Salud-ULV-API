@@ -1,5 +1,8 @@
-import { Anthropometric } from "../../core/models/antropometric.js";
-export class AnthropometricDto {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.AnthropometricDto = void 0;
+const antropometric_ts_1 = require("../../core/models/antropometric.js");
+class AnthropometricDto {
     anthropometricID;
     userID; // Can be UserUUID and Code
     height;
@@ -39,39 +42,39 @@ export class AnthropometricDto {
     // Admin view
     static fromMap(row) {
         return new AnthropometricDto({
-            userID: row['UserCode'],
-            height: Number(row['Height']),
-            weight: Number(row['Weight_']),
-            smm: Number(row['SMM']),
-            fatMass: Number(row['FatMass']),
-            bodyFatPercentage: Number(row['BodyFatPercentage']),
-            bmi: Number(row['BMI']),
-            whr: Number(row['WHR']),
-            // MSSQL DATETIME fields are usually automatically parsed into JS Date objects 
+            userID: row["UserCode"],
+            height: Number(row["Height"]),
+            weight: Number(row["Weight"]),
+            smm: Number(row["SMM"]),
+            fatMass: Number(row["FatMass"]),
+            bodyFatPercentage: Number(row["BodyFatPercentage"]),
+            bmi: Number(row["BMI"]),
+            whr: Number(row["WHR"]),
+            // MSSQL DATETIME fields are usually automatically parsed into JS Date objects
             // by the driver, but wrapping it in `new Date()` acts as a safe guard.
-            registeredAt: row['RegisteredAt'] || row['RegisteredAt']
-                ? new Date(row['RegisteredAt'] ?? row['RegisteredAt'])
+            registeredAt: row["RegisteredAt"] || row["RegisteredAt"]
+                ? new Date(row["RegisteredAt"] ?? row["RegisteredAt"])
                 : new Date(),
         });
     }
     static fromJson(json) {
         // Fix: Wrap the data inside an object {}
         return new AnthropometricDto({
-            anthropometricID: json['anthropometricID'],
-            userID: json['userUUID'],
-            height: json['height'],
-            weight: json['weight'],
-            smm: json['smm'],
-            fatMass: json['fatMass'],
-            bodyFatPercentage: json['bodyFatPercentage'],
-            bmi: json['bmi'],
-            whr: json['whr'],
-            registeredAt: json['registeredAt'],
+            anthropometricID: json["anthropometricID"],
+            userID: json["userUUID"],
+            height: json["height"],
+            weight: json["weight"],
+            smm: json["smm"],
+            fatMass: json["fatMass"],
+            bodyFatPercentage: json["bodyFatPercentage"],
+            bmi: json["bmi"],
+            whr: json["whr"],
+            registeredAt: new Date(json["registeredAt"]),
         });
     }
     toDomain() {
         // Assuming Anthropometric domain model still uses positional parameters in its constructor
-        return new Anthropometric(this.anthropometricID, // Avoid generating a brand new UUID if one already exists
+        return new antropometric_ts_1.Anthropometric(this.anthropometricID, // Avoid generating a brand new UUID if one already exists
         this.userID, this.height, this.weight, this.smm, this.fatMass, this.bodyFatPercentage, this.bmi, this.whr, this.registeredAt);
     }
     toJson() {
@@ -88,4 +91,5 @@ export class AnthropometricDto {
         };
     }
 }
+exports.AnthropometricDto = AnthropometricDto;
 //# sourceMappingURL=anthropometicDto.js.map

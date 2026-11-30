@@ -1,4 +1,7 @@
-export class LoginUserDTO {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.LoginUserDTO = void 0;
+class LoginUserDTO {
     email;
     password;
     constructor(email, password) {
@@ -6,4 +9,5 @@ export class LoginUserDTO {
         this.password = password;
     }
 }
+exports.LoginUserDTO = LoginUserDTO;
 //# sourceMappingURL=loginUser.js.map

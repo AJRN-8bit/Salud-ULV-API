@@ -1,0 +1,1 @@
+{"version":3,"file":"adminLock.d.ts","sourceRoot":"","sources":["../../../../../src/features/external/mssql/queries/adminLock.ts"],"names":[],"mappings":"AAGA,OAAO,GAAG,MAAM,OAAO,CAAC;AAExB,wBAAsB,gBAAgB,CAAC,WAAW,EAAE,GAAG,CAAC,WAAW,GAAG,OAAO,CAAC,IAAI,CAAC,CAOlF"}

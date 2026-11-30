@@ -1,9 +1,10 @@
+"use strict";
 // import { Router } from "express";
 // // import { registerUser, regiterUserInfo, userLogin,
 // //     registerActivity, registerAnthropometricData,
 // //     getUserActivities, getAntrhopometricData, deleteActivity
 // // } from "../controllers/userController.ts";
-export {};
+Object.defineProperty(exports, "__esModule", { value: true });
 // import { registerUser } from "../controllers/userAuthController.ts";
 // import { registerAnthropometricData } from "../controllers/userAnthropController.ts";
 // const userRouter = Router();

@@ -1,6 +1,7 @@
+"use strict";
 // import AddUserToGroup from "./addUser.ts"
 // import GetGroupActivities from "./getGroupActivities.ts"
-export {};
+Object.defineProperty(exports, "__esModule", { value: true });
 // export {
 //     AddUserToGroup,
 //     GetGroupActivities

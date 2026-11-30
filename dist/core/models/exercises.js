@@ -1,5 +1,6 @@
+"use strict";
 // // Base abstract class for the user's physical activities.
-export {};
+Object.defineProperty(exports, "__esModule", { value: true });
 // abstract class IPhysicalActivity {
 //   activityID: string;
 //   userUUID: string;

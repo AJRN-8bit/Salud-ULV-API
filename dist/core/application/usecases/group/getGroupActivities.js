@@ -1,6 +1,7 @@
+"use strict";
 // import type { IGroupActivities } from "../../../domain/group/groupActivities.ts";
 // import type IGroupRepository from "../../repositories/groupRepository.ts";
-export {};
+Object.defineProperty(exports, "__esModule", { value: true });
 // export default class GetGroupActivities{
 //     private repository: IGroupRepository;
 //     private groupID: number;

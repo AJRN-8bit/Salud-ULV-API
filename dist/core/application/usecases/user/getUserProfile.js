@@ -1,6 +1,7 @@
+"use strict";
 // import { type IUser } from "../../../domain/user/user.ts";
 // import type IUserRepository from "../../../application/ports/userRepository.ts";
-export {};
+Object.defineProperty(exports, "__esModule", { value: true });
 // export default class GetUserProfile{ 
 //     private repository: IUserRepository;
 //     private userID: number;

@@ -1,17 +1,33 @@
-import { Group } from "../../core/models/groups.js";
-import { UserDTO } from "./userDTO.js";
-export class GroupDTO {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.GroupDTO = void 0;
+exports.activityGroupToJson = activityGroupToJson;
+exports.groupDetailToJson = groupDetailToJson;
+exports.activityGroupDetailToJson = activityGroupDetailToJson;
+const groups_ts_1 = require("../../core/models/groups.js");
+const userDTO_ts_1 = require("./userDTO.js");
+// UC-401 (cambios): GroupDTO incluye el lugar del grupo en el árbol; al final
+// del archivo están las respuestas de "ver grupo" y de los grupos de actividad.
+class GroupDTO {
     groupID;
     name;
     description;
     // building: string;
     members;
+    parentGroupID;
+    typeID;
+    levelName;
+    isJoinable;
     constructor(data) {
         this.groupID = data.groupID;
         this.name = data.name;
         this.description = data.description;
         // this.building = data.building;
         this.members = data.members;
+        this.parentGroupID = data.parentGroupID;
+        this.typeID = data.typeID;
+        this.levelName = data.levelName;
+        this.isJoinable = data.isJoinable;
     }
     // ─── Domain (GroupModel) → DTO ───────────────────
     static fromDomain(group) {
@@ -20,7 +36,11 @@ export class GroupDTO {
             name: group.name,
             description: group.description,
             // building: group.building!,
-            members: group.members?.map(user => UserDTO.fromDomain(user)) ?? [],
+            members: group.members?.map(user => userDTO_ts_1.UserDTO.fromDomain(user)) ?? [],
+            parentGroupID: group.parentGroupID,
+            typeID: group.typeID,
+            levelName: group.levelName,
+            isJoinable: group.isJoinable,
         });
     }
     // ─── Database row → DTO ─────────────────────────
@@ -29,8 +49,12 @@ export class GroupDTO {
         return new GroupDTO({
             groupID: row["GroupID"],
             name: row["Name"],
-            description: row["Description"],
+            description: row["Description"] ?? "",
             // building: row["Building"],
+            parentGroupID: row["ParentGroupID"],
+            typeID: row["TypeID"],
+            levelName: row["LevelName"],
+            isJoinable: row["IsJoinable"],
         });
     }
     // ─── JSON → DTO ─────────────────────────────────
@@ -41,15 +65,20 @@ export class GroupDTO {
             name: json["name"],
             description: json["description"],
             // building: json["building"],
-            members: json["members"]?.map((user) => UserDTO.fromJson(user)) ?? [],
+            members: json["members"]?.map((user) => userDTO_ts_1.UserDTO.fromJson(user)) ?? [],
         });
     }
     // ─── DTO → Domain (GroupModel) ──────────────────
     // Converts UserDTOs into domain Users.
     toDomain() {
-        return new Group(this.name, this.description, 
+        return new groups_ts_1.Group(this.name, this.description, 
         // this.building,
-        this.members, this.groupID);
+        this.members, this.groupID, {
+            parentGroupID: this.parentGroupID,
+            typeID: this.typeID,
+            levelName: this.levelName,
+            isJoinable: this.isJoinable,
+        });
     }
     // ─── DTO → JSON (API response) ──────────────────
     // Converts UserDTOs into JSON.
@@ -60,8 +89,93 @@ export class GroupDTO {
             description: this.description,
             // building: this.building,
             members: this.members.map(user => user.toJson()),
+            parentGroupID: this.parentGroupID ?? null,
+            levelName: this.levelName ?? "",
+            isJoinable: this.isJoinable ?? false,
         };
     }
+}
+exports.GroupDTO = GroupDTO;
+// Un integrante visto por sus compañeros: solo nombre y actividad. El
+// administrador además recibe los datos de la cuenta.
+function memberToJson(member, includeAccount, viewer) {
+    const visible = {
+        firstname: member.firstname ?? "",
+        surname: member.surname ?? "",
+        lastname: member.lastname ?? "",
+        isMe: viewer !== undefined && member.userUUID?.toLowerCase() === viewer.toLowerCase(),
+        totals: member.totals,
+    };
+    if (!includeAccount)
+        return visible;
+    return {
+        userUUID: member.userUUID,
+        userCode: member.userCode,
+        email: member.email,
+        createdAt: member.createdAt?.toISOString(),
+        ...visible,
+    };
+}
+// UC-403: `image` dice de qué grupo viene la imagen y su versión; null si no hay.
+function imageToJson(image) {
+    if (image === undefined)
+        return {};
+    return { image: image ? { id: image.id, version: image.version } : null };
+}
+function activityGroupToJson(group) {
+    return {
+        activityGroupID: group.activityGroupID,
+        name: group.name,
+        description: group.description,
+        activityType: group.activityType,
+    };
+}
+// Tiempo y calorías salen sumados: del grupo y de quien consulta. Los de cada
+// compañero no se envían.
+function effortToJson(roster, viewer) {
+    const add = (members, type, period) => members.reduce((total, member) => ({
+        durationMs: total.durationMs + (member.effort?.[type]?.[period].durationMs ?? 0),
+        calories: total.calories + (member.effort?.[type]?.[period].calories ?? 0),
+    }), { durationMs: 0, calories: 0 });
+    const mine = roster.members.filter((member) => viewer !== undefined && member.userUUID?.toLowerCase() === viewer.toLowerCase());
+    return Object.fromEntries(roster.types.map((type) => [
+        type,
+        {
+            week: { group: add(roster.members, type, "week"), mine: add(mine, type, "week") },
+            month: { group: add(roster.members, type, "month"), mine: add(mine, type, "month") },
+            year: { group: add(roster.members, type, "year"), mine: add(mine, type, "year") },
+        },
+    ]));
+}
+function rosterToJson(roster, includeAccount, viewer) {
+    return {
+        effort: effortToJson(roster, viewer),
+        week: roster.week,
+        month: roster.month,
+        year: roster.year,
+        types: roster.types,
+        series: roster.series,
+        monthlySeries: roster.monthlySeries,
+        members: roster.members.map((member) => memberToJson(member, includeAccount, viewer)),
+    };
+}
+function groupDetailToJson(detail, includeAccount, viewer) {
+    return {
+        groupID: detail.group.groupID,
+        name: detail.group.name,
+        description: detail.group.description,
+        levelName: detail.group.levelName ?? "",
+        path: detail.path,
+        ...imageToJson(detail.image),
+        ...rosterToJson(detail.roster, includeAccount, viewer),
+    };
+}
+function activityGroupDetailToJson(detail, includeAccount, viewer) {
+    return {
+        ...activityGroupToJson(detail.group),
+        ...imageToJson(detail.image),
+        ...rosterToJson(detail.roster, includeAccount, viewer),
+    };
 }
 // export class GroupDTO {
 //     groupID: number;

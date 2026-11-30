@@ -1,4 +1,7 @@
-export class User {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.User = void 0;
+class User {
     userUUID;
     userCode;
     firstname;
@@ -20,4 +23,5 @@ export class User {
         this.createdAt = createdAt;
     }
 }
+exports.User = User;
 //# sourceMappingURL=user.js.map

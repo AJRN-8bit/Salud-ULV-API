@@ -1,14 +1,20 @@
 import type { IGroupRepo } from "../../../../core/application/repositories/repos/groups_repo.ts";
-import { type IGroup } from "../../../../core/models/groups.ts";
-import type { IUser } from "../../../../core/models/user.ts";
+import { type IActivityGroup, type IGroup, type IRoster } from "../../../../core/models/groups.ts";
 export default class GroupRepo implements IGroupRepo {
+    private run;
     userExists(userUUID: string): Promise<boolean>;
-    groupExists(groupID: number, typeID: number): Promise<boolean>;
+    getGroupTree(): Promise<IGroup[]>;
     getGroupsList(typeID: number): Promise<IGroup[] | null>;
-    addMember(groupID: number, userUUID: string): Promise<void>;
+    getGroupChain(groupID: number): Promise<IGroup[]>;
+    addMember(groupID: number, userUUID: string): Promise<boolean>;
     getUserGroupID(userUUID: string): Promise<number | null>;
-    getGroupMembers(groupID: number, typeID: number): Promise<IUser[] | null>;
-    getGroupInfo(groupID: number, typeID: number): Promise<IGroup | null>;
+    getGroupRoster(groupID: number): Promise<IRoster>;
     getLowerLevelGroups(groupID: number): Promise<IGroup[] | null>;
+    getActivityGroups(): Promise<IActivityGroup[]>;
+    getActivityGroup(activityGroupID: number): Promise<IActivityGroup | null>;
+    getUserActivityGroupID(userUUID: string): Promise<number | null>;
+    setActivityGroup(userUUID: string, activityGroupID: number | null): Promise<boolean>;
+    getActivityGroupRoster(activityGroup: IActivityGroup): Promise<IRoster>;
+    private roster;
 }
 //# sourceMappingURL=group_repo.d.ts.map

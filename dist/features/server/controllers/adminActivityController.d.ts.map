@@ -1,0 +1,1 @@
+{"version":3,"file":"adminActivityController.d.ts","sourceRoot":"","sources":["../../../../src/features/server/controllers/adminActivityController.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,YAAY,EAAE,cAAc,EAAE,MAAM,SAAS,CAAC;AAC5D,OAAO,KAAK,EAAE,yBAAyB,EAAE,MAAM,gEAAgE,CAAC;AAIhH,eAAO,MAAM,4BAA4B,GAAI,SAAS,yBAAyB,MAC/D,SAAS,cAAc,EAAE,OAAO,YAAY,mBAU3D,CAAC"}

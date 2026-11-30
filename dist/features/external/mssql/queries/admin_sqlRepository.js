@@ -1,3 +1,4 @@
+"use strict";
 // import type IAdminRepository from "../../../core/application/ports/adminRepository.ts";
 // import { database } from "../config.ts";
 // import sql from "mssql";
@@ -6,7 +7,7 @@
 // import { UserAnthropometric } from "../../../../../core/user/userAntroph.ts";
 // import { Group } from "../../../../../core/domain/group/group.ts";
 // import { GroupActivities } from "../../../../../core/domain/group/groupActivities.ts";
-export {};
+Object.defineProperty(exports, "__esModule", { value: true });
 // export default class SQLRepository implements IAdminRepository {
 // // -----------------------------------------------------------------------------------------------------------------------------------------
 //     async getAllUsers(): Promise<User[] | null> {

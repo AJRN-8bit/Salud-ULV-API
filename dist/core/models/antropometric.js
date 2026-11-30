@@ -1,4 +1,7 @@
-export class Anthropometric {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Anthropometric = void 0;
+class Anthropometric {
     anthropometricID;
     userUUID;
     height;
@@ -22,4 +25,5 @@ export class Anthropometric {
         this.registeredAt = registeredAt;
     }
 }
+exports.Anthropometric = Anthropometric;
 //# sourceMappingURL=antropometric.js.map

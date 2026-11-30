@@ -1,5 +1,6 @@
+"use strict";
 // import type IGroupRepository from "../../repositories/groupRepository.ts";
-export {};
+Object.defineProperty(exports, "__esModule", { value: true });
 // export default class RemoveUserFromGroup{
 //     private repository: IGroupRepository;
 //     private groupID: number;

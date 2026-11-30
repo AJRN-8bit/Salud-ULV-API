@@ -1,0 +1,16 @@
+import type { ActivityType } from "./activities.ts";
+import type { IActivityRecord } from "./activityRecord.ts";
+import type { IAnthroRecord } from "./anthroRecord.ts";
+import type { IUserSummary } from "./userSummary.ts";
+export interface IUserProfile extends IUserSummary {
+    email: string;
+    /** UC-003: si tiene el rol de administrador. */
+    isAdmin?: boolean;
+}
+export interface IUserDetail {
+    user: IUserProfile;
+    /** Del más reciente al más antiguo. */
+    anthropometrics: IAnthroRecord[];
+    activities: Record<ActivityType, IActivityRecord[]>;
+}
+//# sourceMappingURL=userDetail.d.ts.map

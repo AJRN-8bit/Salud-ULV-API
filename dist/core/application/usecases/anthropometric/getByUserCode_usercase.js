@@ -1,4 +1,7 @@
-export class GetByUserIDUseCase {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.GetByUserIDUseCase = void 0;
+class GetByUserIDUseCase {
     repository;
     constructor(repository) {
         this.repository = repository;
@@ -12,4 +15,5 @@ export class GetByUserIDUseCase {
         return data;
     }
 }
+exports.GetByUserIDUseCase = GetByUserIDUseCase;
 //# sourceMappingURL=getByUserCode_usercase.js.map
